@@ -1,0 +1,84 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+// Same text as store/privacy/index.html in the dyca-games repo. Keep both in sync.
+const updated = { es: "20 de noviembre de 2026", en: "November 20, 2026" };
+const email = "soporte@rentinno.com.mx";
+---
+
+<Layout
+  title="Política de privacidad · DYCA Games"
+  description="Política de privacidad de DYCA Games: la app no recopila, transmite, comparte ni vende ningún dato personal."
+>
+  <main class="mx-auto max-w-3xl px-4 sm:px-6 py-16 lg:py-24">
+    <a href="/dyca-games/" class="font-semibold text-muted hover:text-ink transition-colors">← DYCA Games</a>
+    <p class="mt-8 text-sm text-muted"><a href="#english" class="underline underline-offset-4 hover:text-ink">English version below</a></p>
+
+    <article class="policy mt-6">
+      <h1>DYCA Games — Política de privacidad</h1>
+      <p class="updated">Última actualización: {updated.es}</p>
+      <p class="lead">DYCA Games no recopila, transmite, comparte ni vende ningún dato personal.</p>
+
+      <h2>Qué datos guarda la app</h2>
+      <p>Únicamente en tu dispositivo: tus récords, estadísticas de juego, logros y ajustes (idioma, sonido, música, vibración, reducir movimiento). Esa información nunca sale del dispositivo y se elimina al desinstalar la app.</p>
+
+      <h2>Qué no hace la app</h2>
+      <ul>
+        <li>No tiene cuentas ni registro.</li>
+        <li>No hace peticiones de red: funciona completamente sin conexión.</li>
+        <li>No contiene anuncios, analítica, rastreo ni herramientas de terceros que recopilen datos.</li>
+        <li>No pide permisos de cámara, micrófono, ubicación, contactos ni fotos.</li>
+        <li>No ofrece compras dentro de la app.</li>
+      </ul>
+
+      <h2>Menores</h2>
+      <p>Como la app no recopila datos de ninguna persona, tampoco los recopila de menores.</p>
+
+      <h2>Cambios</h2>
+      <p>Si esta política cambia, se publicará una versión nueva en esta misma dirección con la fecha de actualización.</p>
+
+      <h2>Contacto</h2>
+      <p><a href={`mailto:${email}`}>{email}</a></p>
+    </article>
+
+    <hr class="my-16 border-line" />
+
+    <article id="english" class="policy" lang="en">
+      <h1>DYCA Games — Privacy Policy</h1>
+      <p class="updated">Last updated: {updated.en}</p>
+      <p class="lead">DYCA Games does not collect, transmit, share or sell any personal data.</p>
+
+      <h2>What the app stores</h2>
+      <p>Only on your device: your high scores, play statistics, achievements and settings (language, sound, music, vibration, reduce motion). This information never leaves the device and is deleted when you uninstall the app.</p>
+
+      <h2>What the app does not do</h2>
+      <ul>
+        <li>No accounts or sign-up.</li>
+        <li>No network requests: it works completely offline.</li>
+        <li>No ads, analytics, tracking or third-party tools that collect data.</li>
+        <li>No camera, microphone, location, contacts or photos permissions.</li>
+        <li>No in-app purchases.</li>
+      </ul>
+
+      <h2>Children</h2>
+      <p>Since the app collects no data from anyone, it collects none from children either.</p>
+
+      <h2>Changes</h2>
+      <p>If this policy changes, a new version will be published at this same address with the update date.</p>
+
+      <h2>Contact</h2>
+      <p><a href={`mailto:${email}`}>{email}</a></p>
+    </article>
+  </main>
+</Layout>
+
+<style>
+  .policy h1 { font-size: 2.25rem; line-height: 1.15; font-weight: 700; letter-spacing: -0.02em; }
+  .policy h2 { margin-top: 2.5rem; font-size: 1.35rem; font-weight: 700; }
+  .policy p, .policy li { margin-top: 0.75rem; font-size: 1.125rem; line-height: 1.7; color: rgb(21 35 59 / 0.8); }
+  .policy ul { margin-top: 0.5rem; padding-left: 1.25rem; list-style: disc; }
+  .policy li { margin-top: 0.35rem; }
+  .policy .updated { margin-top: 0.75rem; font-size: 0.95rem; color: var(--color-muted, #5A6577); }
+  .policy .lead { margin-top: 1.5rem; font-size: 1.25rem; font-weight: 600; color: var(--color-ink, #15233B); }
+  .policy a { font-weight: 600; text-decoration: underline; text-decoration-color: var(--color-marigold, #F5A300); text-decoration-thickness: 3px; text-underline-offset: 5px; }
+</style>

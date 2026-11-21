@@ -1,0 +1,56 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+const facts = [
+  { title: "Un solo pago", text: "Sin anuncios, sin compras dentro de la app, sin suscripciones ni monedas virtuales." },
+  { title: "100 % sin conexión", text: "No hace ninguna petición de red. Funciona en modo avión desde el primer día." },
+  { title: "Sin cuentas ni datos", text: "No hay registro, analítica ni rastreo. Récords y ajustes viven solo en tu teléfono." },
+  { title: "Partidas cortas", text: "De uno a tres minutos, con un dedo, en vertical y con reinicio inmediato." },
+];
+---
+
+<Layout
+  title="DYCA Games | Carlos León"
+  description="DYCA Games: diez minijuegos retro para Android con un solo pago, sin anuncios ni compras dentro de la app, 100 % sin conexión."
+>
+  <main class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-16 lg:py-24">
+    <a href="/#proyectos" class="font-semibold text-muted hover:text-ink transition-colors">← Volver a proyectos</a>
+
+    <div class="mt-10 grid gap-12 lg:grid-cols-12 lg:items-center">
+      <div class="lg:col-span-5">
+        <p class="text-sm font-medium text-muted">Próximamente en Google Play</p>
+        <h1 class="mt-2 text-5xl sm:text-6xl font-bold tracking-tight">DYCA Games</h1>
+        <p class="mt-6 text-xl leading-relaxed text-ink/80 max-w-[40ch]">
+          Compra una vez, juega para siempre. Diez minijuegos retro de arcade, puzle y habilidad en una sola app.
+        </p>
+        <a
+          href="/dyca-games/privacidad/"
+          class="mt-8 inline-flex items-center font-semibold underline decoration-marigold decoration-[3px] underline-offset-[6px] hover:decoration-ink transition-colors"
+        >
+          Política de privacidad
+        </a>
+      </div>
+      <img
+        src="/assets/shot-dyca.jpg"
+        alt="Logo de DYCA Games y tres pantallas de la app: el menú de juegos, una partida de Parejas y la pantalla de resultado"
+        width="1280"
+        height="800"
+        class="lg:col-span-7 block w-full h-auto rounded-2xl border border-line shadow-[0_24px_48px_-28px_rgb(21_35_59/0.35)]"
+      />
+    </div>
+
+    <ul class="mt-20 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2">
+      {facts.map((f) => (
+        <li class="bg-paper p-8">
+          <h2 class="text-xl font-bold">{f.title}</h2>
+          <p class="mt-2 text-ink/75 leading-relaxed">{f.text}</p>
+        </li>
+      ))}
+    </ul>
+
+    <p class="mt-16 text-muted">
+      ¿Dudas o problemas con la app? Escribe a
+      <a href="mailto:soporte@rentinno.com.mx" class="font-semibold text-ink underline decoration-marigold underline-offset-4">soporte@rentinno.com.mx</a>.
+    </p>
+  </main>
+</Layout>

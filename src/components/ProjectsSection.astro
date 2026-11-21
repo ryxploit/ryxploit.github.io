@@ -26,6 +26,15 @@ const projects = [
     shot: "/assets/shot-rentinno.jpg",
   },
   {
+    name: "DYCA Games",
+    role: "Fundador y desarrollador",
+    description: "Diez minijuegos retro para Android con un solo pago: sin anuncios, sin compras dentro de la app y 100 % sin conexión. Hecho con TypeScript, Capacitor, Canvas 2D, Phaser y matter-js; música y efectos sintetizados en el propio teléfono.",
+    url: "/dyca-games/",
+    domain: "ryxploit.github.io/dyca-games",
+    linkText: "Ver DYCA Games",
+    shot: "/assets/shot-dyca.jpg",
+  },
+  {
     name: "Juan Espinosa Luna · MGA",
     role: "Desarrollador",
     description: "Radar y alertas de lluvia intensa para tu zona: combina satélite GOES-19, radar RainViewer y pronóstico de Open-Meteo, y avisa cuando se esperan 15 mm/h o más en las próximas 6 horas. Los suscriptores reciben pronósticos del Dr. Juan Espinosa Luna.",
@@ -41,7 +50,7 @@ const projects = [
     <div class="max-w-2xl">
       <h2 class="text-4xl sm:text-5xl font-bold tracking-tight">Proyectos</h2>
       <p class="mt-4 text-lg text-muted">
-        Productos en uso, de la idea al código. Tres los fundé y en todos escribo el software.
+        Productos en uso, de la idea al código. Cuatro los fundé y en todos escribo el software.
       </p>
     </div>
 
@@ -54,19 +63,17 @@ const projects = [
             <p class="mt-5 text-lg leading-relaxed text-ink/80 max-w-[46ch]">{project.description}</p>
             <a
               href={project.url}
-              target="_blank"
-              rel="noopener noreferrer"
+              {...(project.url.startsWith("/") ? {} : { target: "_blank", rel: "noopener noreferrer" })}
               class="mt-8 self-start inline-flex items-center gap-2 font-semibold underline decoration-marigold decoration-[3px] underline-offset-[6px] hover:decoration-ink transition-colors"
             >
-              Visitar {project.domain}
-              <span class="sr-only">(abre en una pestaña nueva)</span>
+              {project.linkText ?? `Visitar ${project.domain}`}
+              {!project.url.startsWith("/") && <span class="sr-only">(abre en una pestaña nueva)</span>}
             </a>
           </div>
 
           <a
             href={project.url}
-            target="_blank"
-            rel="noopener noreferrer"
+            {...(project.url.startsWith("/") ? {} : { target: "_blank", rel: "noopener noreferrer" })}
             tabindex="-1"
             aria-hidden="true"
             class="lg:col-span-7 block rounded-2xl border border-line bg-white shadow-[0_24px_48px_-28px_rgb(21_35_59/0.35)] overflow-hidden transition-transform duration-300 hover:-translate-y-1"
@@ -76,7 +83,7 @@ const projects = [
             </div>
             <img
               src={project.shot}
-              alt={`Página principal de ${project.name}`}
+              alt={`Vista de ${project.name}`}
               width="1280"
               height="800"
               loading="lazy"
